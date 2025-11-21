@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: account
+
+  zipkin:
+    base-url: http://localhost:9411
+
+  sleuth:
+    sampler:
+      probability: 1.0
+
+  config:
+    import: "configserver:http://localhost:8888/"
+
+  datasource:
+    url: jdbc:h2:mem:db;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+
+logging:
+  pattern:
+    level: "%5p [${spring.zipkin.service.name:},%X{traceId:-},%X{spanId:-}]"
+
+  level:
+    org.springframework: INFO
+
+info:
+  app:
+    name: "account service"
+    description: "Bank Account Application"
+    version: "1.0.0"
+    location: "Hyd"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  info:
+    enabled: true
+    env:
+      enabled: true
+
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8881/eureka/
+  instance:
+    prefer-ip-address: true
+
+---
+
+# THIS IS FINAL & WORKING YAML
